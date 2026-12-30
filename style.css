@@ -339,6 +339,95 @@ footer {
   text-align: center;
 }
 
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.surprise-link {
+  color: #ffcc33;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.surprise-link:hover {
+  color: #ffe08a;
+  text-decoration-color: currentColor;
+}
+
+.surprise-dialog {
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+}
+
+.surprise-dialog::backdrop {
+  background: rgba(16, 24, 40, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.surprise-dialog-content {
+  position: relative;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.surprise-dialog img {
+  display: block;
+  max-width: min(88vw, 1000px);
+  max-height: calc(92vh - 24px);
+  border-radius: 11px;
+  object-fit: contain;
+}
+
+.surprise-close {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  border-radius: 50%;
+  color: var(--dark);
+  background: var(--white);
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.2);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.surprise-close:hover {
+  background: var(--light);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 @media (max-width: 800px) {
   .hero-grid,
   .contact-grid {
@@ -386,6 +475,15 @@ footer {
 
   .hero {
     background-position: center, 70% 35%;
+  }
+
+  .surprise-dialog-content {
+    padding: 8px;
+  }
+
+  .surprise-close {
+    top: 14px;
+    right: 14px;
   }
 }
 
