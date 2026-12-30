@@ -3,24 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Basic Website</title>
+  <meta name="description" content="Friendly IT support, computer repair, Wi-Fi help and security checkups.">
+  <title>CyberGuys | Friendly IT Support</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Welcome to My Website</h1>
-    <p>A simple website made with HTML, CSS, and JavaScript.</p>
-    <button id="theme-button" type="button">Switch to Dark Theme</button>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="logo" href="#top">CyberGuys</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+        <button class="assistant-tab" id="open-assistant" type="button">Assistant</button>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <h2>Hello!</h2>
-    <p>This is a basic webpage. You can change the text, colors, and links to make it your own.</p>
-    <button onclick="alert('Thanks for visiting!')">Click Me</button>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Tech trouble? We’ll sort it out.</h1>
+          <p class="lead">Friendly IT support, computer repair and security help for homes and small businesses — explained in plain English.</p>
+          <a class="button" href="#contact">Book a free consultation</a>
+        </div>
+        <div class="problem-panel">
+          <h2>What’s going wrong?</h2>
+          <ul>
+            <li><a href="#repair">My computer is slow</a></li>
+            <li><a href="#wifi">My Wi-Fi keeps dropping</a></li>
+            <li><a href="#security">I think I’ve been hacked</a></li>
+            <li><a href="#support">My office needs ongoing help</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="dev4-jay-basic" class="wrap section">
+      <h1>Welcome to My Website</h1>
+      <p>A simple website made with HTML, CSS, and JavaScript.</p>
+      <button id="theme-button" type="button">Switch to Dark Theme</button>
+      <h2>Hello!</h2>
+      <p>This is a basic webpage. You can change the text, colors, and links to make it your own.</p>
+      <button onclick="alert('Thanks for visiting!')">Click Me</button>
+      <p><small>My Basic Website © 2026</small></p>
+    </section>
+
+    <section id="services" class="wrap section">
+      <div class="section-title">
+        <h2>How we help</h2>
+        <p>Reliable support without confusing technical language or surprise charges.</p>
+      </div>
+      <div class="services">
+        <article class="card" id="repair"><h3>Computer repair</h3><p>Slowdowns, crashes, viruses and hardware upgrades for Windows and Mac.</p></article>
+        <article class="card" id="wifi"><h3>Wi-Fi and networks</h3><p>Reliable coverage, printer setup, shared files and connected devices.</p></article>
+        <article class="card" id="security"><h3>Security checkups</h3><p>Account recovery, stronger sign-ins, backups and scam protection.</p></article>
+        <article class="card" id="support"><h3>Monthly support</h3><p>Updates, monitoring and a person to call whenever something breaks.</p></article>
+      </div>
+    </section>
+
+    <section class="steps" id="process">
+      <div class="wrap section">
+        <div class="section-title"><h2>What happens next</h2><p>Simple, clear and designed to get you back to work quickly.</p></div>
+        <div class="step-grid">
+          <article class="step"><span class="number">1</span><h3>Tell us the problem</h3><p>Send a message and explain what is happening.</p></article>
+          <article class="step"><span class="number">2</span><h3>Get a clear quote</h3><p>You approve the price before any work begins.</p></article>
+          <article class="step"><span class="number">3</span><h3>We fix it</h3><p>We solve the issue and explain what changed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap section">
+      <div class="contact-grid">
+        <div><h2>Let’s fix your tech</h2><p>Tell us what is happening. This demo form shows a confirmation message without sending data to a server.</p></div>
+        <form id="contact-form">
+          <label for="name">Your name</label><input id="name" name="name" required>
+          <label for="email">Email address</label><input id="email" name="email" type="email" required>
+          <label for="message">How can we help?</label><textarea id="message" name="message" required></textarea>
+          <button class="button" type="submit">Send request</button>
+          <p id="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <footer>My Basic Website © 2026</footer>
-  <script src="app.js"></script>
+  <footer><div class="wrap">© 2027 CyberGuys LLC · Friendly IT support for homes and small businesses</div></footer>
+
+  <button class="floating-assistant" id="floating-assistant" type="button" aria-label="Open virtual assistant">Assistant</button>
+
+  <aside class="assistant-drawer" id="assistant-drawer" aria-label="Virtual assistant" aria-hidden="true">
+    <div class="assistant-header">
+      <div><strong>CyberGuys Assistant</strong><small>Local demo · Online</small></div>
+      <button id="close-assistant" type="button" aria-label="Close assistant">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-message bot">Hi! I’m the CyberGuys virtual assistant. Ask me about computer repair, Wi-Fi, security, or monthly support.</div>
+    </div>
+    <div class="quick-prompts">
+      <button data-prompt="My computer is slow">Computer is slow</button>
+      <button data-prompt="My Wi-Fi keeps dropping">Wi-Fi drops</button>
+      <button data-prompt="I think I was hacked">Security help</button>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" type="text" placeholder="Type your question..." autocomplete="off" aria-label="Chat message">
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+  <div class="drawer-overlay" id="drawer-overlay"></div>
 </body>
 </html>
