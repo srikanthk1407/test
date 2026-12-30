@@ -1,0 +1,158 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #f4f6f8;
+}
+
+header,
+main,
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: #fff;
+}
+
+header {
+  margin-top: 2rem;
+  border-radius: 8px 8px 0 0;
+}
+
+main {
+  border-top: 1px solid #e5e7eb;
+}
+
+footer {
+  border-top: 1px solid #e5e7eb;
+  border-radius: 0 0 8px 8px;
+  color: #666;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+a {
+  color: #2563eb;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background-color: #2563eb;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+header {
+  text-align: center;
+}
+
+main {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  padding: 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.secondary {
+  margin-left: 0.5rem;
+  background: #64748b;
+}
+
+.secondary:hover {
+  background: #475569;
+}
+
+.result {
+  min-height: 1.6rem;
+  font-weight: bold;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+#counter {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0.5rem 0 1rem;
+}
+
+body.dark {
+  color: #e5e7eb;
+  background: #111827;
+}
+
+body.dark header,
+body.dark main,
+body.dark footer,
+body.dark .card {
+  color: #e5e7eb;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+body.dark input {
+  color: #e5e7eb;
+  background: #111827;
+  border-color: #4b5563;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+
+  header,
+  main,
+  footer {
+    padding: 1rem;
+  }
+
+  .secondary {
+    margin: 0.5rem 0 0;
+  }
+}
