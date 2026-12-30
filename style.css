@@ -42,6 +42,7 @@ input {
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 28px 80px rgba(43, 50, 94, 0.12);
+  animation: card-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .welcome-panel {
@@ -51,7 +52,9 @@ input {
   overflow: hidden;
   padding: 42px 48px 30px;
   color: #fff;
-  background: linear-gradient(145deg, #5149c9 0%, #403b9f 55%, #302d7d 100%);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(153, 147, 255, 0.3), transparent 48%),
+    linear-gradient(145deg, #5149c9 0%, #403b9f 55%, #302d7d 100%);
 }
 
 .brand {
@@ -77,6 +80,12 @@ input {
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.13);
   font-size: 17px;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-8deg);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .welcome-copy {
@@ -169,6 +178,9 @@ input {
   display: grid;
   place-items: center;
   padding: 58px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(240, 239, 255, 0.6), transparent 38%),
+    #fff;
 }
 
 .login-card {
@@ -220,6 +232,11 @@ form > input:focus,
   box-shadow: 0 0 0 3px rgba(113, 104, 214, 0.12);
 }
 
+form > input:hover:not(:focus),
+.password-field input:hover:not(:focus) {
+  border-color: #c7c5e8;
+}
+
 .password-heading {
   display: flex;
   align-items: center;
@@ -265,6 +282,10 @@ form > input:focus,
   font-weight: 600;
 }
 
+.password-toggle:hover {
+  color: #39348d;
+}
+
 .password-toggle:focus-visible,
 .text-link:focus-visible,
 .brand:focus-visible {
@@ -287,6 +308,10 @@ form > input:focus,
   height: 15px;
   margin: 0;
   accent-color: #5b54bf;
+}
+
+.remember-option:focus-within {
+  color: #4c469f;
 }
 
 .submit-button {
@@ -313,6 +338,11 @@ form > input:focus,
   box-shadow: 0 10px 22px rgba(81, 73, 185, 0.26);
 }
 
+.submit-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(81, 73, 185, 0.18);
+}
+
 .submit-button:focus-visible {
   outline: 3px solid rgba(113, 104, 214, 0.35);
   outline-offset: 3px;
@@ -324,6 +354,13 @@ form > input:focus,
   color: #4a438f;
   font-size: 12px;
   line-height: 1.5;
+}
+
+.form-message:not(:empty) {
+  padding: 10px 12px;
+  border: 1px solid #e5e2fb;
+  border-radius: 8px;
+  background: #f7f6ff;
 }
 
 .signup-prompt {
@@ -343,6 +380,18 @@ form > input:focus,
   text-align: center;
   font-size: 10px;
   line-height: 1.6;
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 760px) {
@@ -414,5 +463,6 @@ form > input:focus,
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
