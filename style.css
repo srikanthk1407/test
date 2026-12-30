@@ -717,6 +717,59 @@ footer {
   object-fit: contain;
 }
 
+.surprise-lock {
+  width: min(390px, calc(94vw - 24px));
+  padding: 1.4rem 1rem 1rem;
+}
+
+.surprise-lock h3 {
+  max-width: calc(100% - 2.5rem);
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+}
+
+.surprise-lock > p {
+  color: var(--muted);
+}
+
+.surprise-unlock-form {
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.surprise-unlock-form button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--blue);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.surprise-unlock-form button:hover {
+  background: var(--blue-dark);
+}
+
+.surprise-error {
+  min-height: 1.4em;
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.surprise-lock .surprise-demo-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.8rem;
+}
+
 .surprise-close {
   position: absolute;
   z-index: 1;

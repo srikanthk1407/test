@@ -92,15 +92,45 @@ document.querySelectorAll(".quick-prompts button").forEach((button) => {
 const surpriseLink = document.querySelector("#surprise-link");
 const surpriseDialog = document.querySelector("#surprise-dialog");
 const surpriseClose = document.querySelector("#surprise-close");
+const surpriseLock = document.querySelector("#surprise-lock");
+const surpriseUnlockForm = document.querySelector("#surprise-unlock-form");
+const surprisePassword = document.querySelector("#surprise-password");
+const surpriseError = document.querySelector("#surprise-error");
+const surpriseReveal = document.querySelector("#surprise-reveal");
+const demoSurpriseCode = "cyberguys-demo";
+
+function resetSurpriseLock() {
+  surpriseUnlockForm.reset();
+  surpriseError.textContent = "";
+  surpriseLock.hidden = false;
+  surpriseReveal.hidden = true;
+}
 
 surpriseLink.addEventListener("click", (event) => {
   event.preventDefault();
+  resetSurpriseLock();
   surpriseDialog.showModal();
+  surprisePassword.focus();
+});
+
+surpriseUnlockForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (surprisePassword.value === demoSurpriseCode) {
+    surpriseLock.hidden = true;
+    surpriseReveal.hidden = false;
+    surpriseClose.focus();
+    return;
+  }
+  surpriseError.textContent = "That code didn’t match. Try again.";
+  surprisePassword.value = "";
+  surprisePassword.focus();
 });
 
 surpriseClose.addEventListener("click", () => {
   surpriseDialog.close();
 });
+
+surpriseDialog.addEventListener("close", resetSurpriseLock);
 
 surpriseDialog.addEventListener("click", (event) => {
   if (event.target === surpriseDialog) {

@@ -136,8 +136,22 @@
 
   <dialog class="surprise-dialog" id="surprise-dialog" aria-labelledby="surprise-title">
     <div class="surprise-dialog-content">
-      <h2 class="visually-hidden" id="surprise-title">Your surprise photo</h2>
+      <h2 class="visually-hidden" id="surprise-title">Surprise photo</h2>
       <button class="surprise-close" id="surprise-close" type="button" aria-label="Close photo">×</button>
+      <section class="surprise-lock" id="surprise-lock" aria-labelledby="surprise-lock-title">
+        <h3 id="surprise-lock-title">A little surprise awaits</h3>
+        <p>Enter the demo code to reveal the photo.</p>
+        <form class="surprise-unlock-form" id="surprise-unlock-form">
+          <label for="surprise-password">Demo code</label>
+          <input id="surprise-password" type="password" autocomplete="off" required>
+          <button type="submit">Unlock photo</button>
+          <p class="surprise-error" id="surprise-error" aria-live="polite"></p>
+        </form>
+        <p class="surprise-demo-note">Demo only: this client-side lock is not secure, and the photo remains publicly accessible.</p>
+      </section>
+      <div id="surprise-reveal" hidden>
+        <img src="assets/surprise-photo.jpeg" alt="A group of friends relaxing together">
+      </div>
     </div>
   </dialog>
 
