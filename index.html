@@ -1,1 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Basic Website</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Website</h1>
+    <p>A simple website made with HTML, CSS, and JavaScript.</p>
+    <button id="theme-button" type="button">Switch to Dark Theme</button>
+  </header>
 
+  <main>
+    <section class="card">
+      <h2>Greeting</h2>
+      <p id="greeting">Hello, friend!</p>
+      <label for="name-input">Your name</label>
+      <input id="name-input" type="text" placeholder="Enter your name">
+      <button id="greet-button" type="button">Greet Me</button>
+    </section>
+
+    <section class="card">
+      <h2>Average Calculator</h2>
+      <p>Enter numbers separated by commas.</p>
+      <label for="numbers-input">Numbers</label>
+      <input id="numbers-input" type="text" placeholder="10, 20, 30">
+      <button id="average-button" type="button">Calculate Average</button>
+      <p id="average-result" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Click Counter</h2>
+      <p id="counter">0</p>
+      <button id="counter-button" type="button">Add One</button>
+      <button id="reset-button" type="button" class="secondary">Reset</button>
+    </section>
+  </main>
+
+  <footer>My Basic Website © 2026</footer>
+</body>
+</html>
