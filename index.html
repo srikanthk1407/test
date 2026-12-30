@@ -5,70 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Friendly IT support, computer repair, Wi-Fi help and security checkups.">
   <title>CyberGuys | Friendly IT Support</title>
-  <style>
-    :root { --blue:#155eef; --dark:#101828; --light:#f2f4f7; --muted:#667085; --white:#fff; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; font-family:Arial,sans-serif; color:var(--dark); background:var(--white); line-height:1.6; }
-    a { color:inherit; text-decoration:none; }
-    .wrap { width:min(1100px,92%); margin:auto; }
-    header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid #e4e7ec; }
-    nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
-    .logo { font-size:1.4rem; font-weight:bold; color:var(--blue); }
-    .nav-links { display:flex; gap:24px; font-weight:bold; }
-    .nav-links a:hover { color:var(--blue); }
-    .hero { background:linear-gradient(135deg,#eef4ff,#fff); padding:90px 0; }
-    .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:55px; align-items:center; }
-    h1 { font-size:clamp(2.5rem,6vw,5rem); line-height:1.05; margin:0 0 24px; }
-    h2 { font-size:2rem; margin-top:0; }
-    h3 { margin-bottom:8px; }
-    .lead { font-size:1.25rem; color:var(--muted); max-width:650px; }
-    .button { display:inline-block; margin-top:20px; padding:13px 22px; border:0; border-radius:8px; background:var(--blue); color:#fff; font-weight:bold; cursor:pointer; }
-    .button:hover { background:#004eeb; }
-    .panel { background:var(--dark); color:#fff; padding:30px; border-radius:16px; box-shadow:0 20px 45px #10182820; }
-    .panel h2 { font-size:1.35rem; }
-    .panel ul { list-style:none; padding:0; margin:20px 0 0; }
-    .panel li { padding:12px 0; border-top:1px solid #344054; }
-    .panel a:hover { color:#84adff; }
-    section { padding:80px 0; }
-    .section-title { text-align:center; max-width:700px; margin:0 auto 45px; }
-    .section-title p { color:var(--muted); }
-    .services { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-    .card { padding:25px; background:var(--light); border-radius:12px; border-top:4px solid var(--blue); }
-    .card p { color:var(--muted); }
-    .steps { background:var(--light); }
-    .step-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; }
-    .step { background:#fff; padding:25px; border-radius:12px; }
-    .number { display:inline-grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--blue); color:#fff; font-weight:bold; }
-    .contact-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:50px; align-items:start; }
-    form { display:grid; gap:14px; padding:25px; background:var(--light); border-radius:12px; }
-    label { font-weight:bold; }
-    input, textarea { width:100%; padding:12px; border:1px solid #d0d5dd; border-radius:7px; font:inherit; }
-    textarea { min-height:110px; resize:vertical; }
-    #form-message { color:#067647; font-weight:bold; }
-    footer { padding:28px 0; color:#98a2b3; background:var(--dark); text-align:center; }
-    @media (max-width:800px) {
-      .hero-grid,.contact-grid { grid-template-columns:1fr; }
-      .services { grid-template-columns:repeat(2,1fr); }
-      .step-grid { grid-template-columns:1fr; }
-      .hero { padding:60px 0; }
-      .nav-links { gap:12px; font-size:.9rem; }
-    }
-    @media (max-width:520px) {
-      .services { grid-template-columns:1fr; }
-      .nav-links { display:none; }
-      h1 { font-size:2.55rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <nav class="wrap" aria-label="Main navigation">
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
       <a class="logo" href="#top">CyberGuys</a>
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
+        <button class="assistant-tab" id="open-assistant" type="button">Assistant</button>
       </div>
     </nav>
   </header>
@@ -81,7 +29,7 @@
           <p class="lead">Friendly IT support, computer repair and security help for homes and small businesses — explained in plain English.</p>
           <a class="button" href="#contact">Book a free consultation</a>
         </div>
-        <div class="panel">
+        <div class="problem-panel">
           <h2>What’s going wrong?</h2>
           <ul>
             <li><a href="#repair">My computer is slow</a></li>
@@ -93,7 +41,7 @@
       </div>
     </section>
 
-    <section id="services" class="wrap">
+    <section id="services" class="wrap section">
       <div class="section-title">
         <h2>How we help</h2>
         <p>Reliable support without confusing technical language or surprise charges.</p>
@@ -107,7 +55,7 @@
     </section>
 
     <section class="steps" id="process">
-      <div class="wrap">
+      <div class="wrap section">
         <div class="section-title"><h2>What happens next</h2><p>Simple, clear and designed to get you back to work quickly.</p></div>
         <div class="step-grid">
           <article class="step"><span class="number">1</span><h3>Tell us the problem</h3><p>Send a message and explain what is happening.</p></article>
@@ -117,7 +65,7 @@
       </div>
     </section>
 
-    <section id="contact" class="wrap">
+    <section id="contact" class="wrap section">
       <div class="contact-grid">
         <div><h2>Let’s fix your tech</h2><p>Tell us what is happening. This demo form shows a confirmation message without sending data to a server.</p></div>
         <form id="contact-form">
@@ -132,12 +80,27 @@
   </main>
 
   <footer><div class="wrap">© 2027 CyberGuys LLC · Friendly IT support for homes and small businesses</div></footer>
-  <script>
-    document.querySelector("#contact-form").addEventListener("submit", function (event) {
-      event.preventDefault();
-      document.querySelector("#form-message").textContent = "Thanks! Your request has been received.";
-      this.reset();
-    });
-  </script>
+
+  <button class="floating-assistant" id="floating-assistant" type="button" aria-label="Open virtual assistant">Assistant</button>
+
+  <aside class="assistant-drawer" id="assistant-drawer" aria-label="Virtual assistant" aria-hidden="true">
+    <div class="assistant-header">
+      <div><strong>CyberGuys Assistant</strong><small>Local demo · Online</small></div>
+      <button id="close-assistant" type="button" aria-label="Close assistant">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-message bot">Hi! I’m the CyberGuys virtual assistant. Ask me about computer repair, Wi-Fi, security, or monthly support.</div>
+    </div>
+    <div class="quick-prompts">
+      <button data-prompt="My computer is slow">Computer is slow</button>
+      <button data-prompt="My Wi-Fi keeps dropping">Wi-Fi drops</button>
+      <button data-prompt="I think I was hacked">Security help</button>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" type="text" placeholder="Type your question..." autocomplete="off" aria-label="Chat message">
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+  <div class="drawer-overlay" id="drawer-overlay"></div>
 </body>
 </html>
