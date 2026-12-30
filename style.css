@@ -23,8 +23,12 @@ body {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse at 12% 10%, rgba(211, 218, 255, 0.42), transparent 36%),
+    radial-gradient(ellipse at 12% 10%, rgba(211, 218, 255, 0.5), transparent 36%),
+    radial-gradient(ellipse at 92% 88%, rgba(220, 213, 255, 0.35), transparent 32%),
+    linear-gradient(rgba(77, 75, 135, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 75, 135, 0.025) 1px, transparent 1px),
     #f4f6fb;
+  background-size: auto, auto, 32px 32px, 32px 32px, auto;
 }
 
 button,
@@ -39,9 +43,11 @@ input {
   grid-template-columns: 0.95fr 1.05fr;
   overflow: hidden;
   border: 1px solid rgba(32, 36, 58, 0.07);
-  border-radius: 24px;
+  border-radius: 28px;
   background: #fff;
-  box-shadow: 0 28px 80px rgba(43, 50, 94, 0.12);
+  box-shadow:
+    0 34px 90px rgba(43, 50, 94, 0.14),
+    0 5px 18px rgba(43, 50, 94, 0.05);
   animation: card-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -55,6 +61,19 @@ input {
   background:
     radial-gradient(ellipse at 10% 0%, rgba(153, 147, 255, 0.3), transparent 48%),
     linear-gradient(145deg, #5149c9 0%, #403b9f 55%, #302d7d 100%);
+}
+
+.welcome-panel::before {
+  position: absolute;
+  top: -190px;
+  right: -180px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(205, 202, 255, 0.14), transparent 68%);
+  content: "";
+  pointer-events: none;
 }
 
 .brand {
@@ -154,8 +173,13 @@ input {
   transform: rotate(-30deg) scaleY(0.44);
 }
 
+.orbit-one {
+  animation: orbit-drift 12s ease-in-out infinite alternate;
+}
+
 .orbit-two {
   transform: rotate(35deg) scaleY(0.68);
+  animation: orbit-drift-reverse 15s ease-in-out infinite alternate;
 }
 
 .orbit-three {
@@ -185,6 +209,7 @@ input {
 
 .login-card {
   width: min(100%, 380px);
+  animation: card-arrive 720ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .login-card h2 {
@@ -216,9 +241,9 @@ form > input,
   border-radius: 9px;
   outline: none;
   color: #272b40;
-  background: #fff;
+  background: #fcfcff;
   font-size: 14px;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 form > input::placeholder,
@@ -230,6 +255,7 @@ form > input:focus,
 .password-field input:focus {
   border-color: #7168d6;
   box-shadow: 0 0 0 3px rgba(113, 104, 214, 0.12);
+  background: #fff;
 }
 
 form > input:hover:not(:focus),
@@ -253,6 +279,8 @@ form > input:hover:not(:focus),
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
 }
 
 .text-link:hover {
@@ -315,6 +343,7 @@ form > input:hover:not(:focus),
 }
 
 .submit-button {
+  position: relative;
   display: flex;
   width: 100%;
   min-height: 49px;
@@ -324,7 +353,7 @@ form > input:hover:not(:focus),
   border: 0;
   border-radius: 9px;
   color: #fff;
-  background: #5149b9;
+  background: linear-gradient(105deg, #5e55ce 0%, #4841ad 100%);
   box-shadow: 0 8px 18px rgba(81, 73, 185, 0.2);
   cursor: pointer;
   font-size: 14px;
@@ -334,7 +363,7 @@ form > input:hover:not(:focus),
 
 .submit-button:hover {
   transform: translateY(-1px);
-  background: #413a9e;
+  background: linear-gradient(105deg, #5149bd 0%, #39338f 100%);
   box-shadow: 0 10px 22px rgba(81, 73, 185, 0.26);
 }
 
@@ -361,6 +390,7 @@ form > input:hover:not(:focus),
   border: 1px solid #e5e2fb;
   border-radius: 8px;
   background: #f7f6ff;
+  animation: message-arrive 180ms ease-out both;
 }
 
 .signup-prompt {
@@ -391,6 +421,30 @@ form > input:hover:not(:focus),
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes message-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbit-drift {
+  to {
+    transform: rotate(-24deg) scaleY(0.48) translateY(-5px);
+  }
+}
+
+@keyframes orbit-drift-reverse {
+  to {
+    transform: rotate(30deg) scaleY(0.68) translateY(5px);
   }
 }
 
@@ -464,5 +518,6 @@ form > input:hover:not(:focus),
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation: none !important;
   }
 }
