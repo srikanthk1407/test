@@ -3,11 +3,15 @@ const overlay = document.querySelector("#drawer-overlay");
 const chatMessages = document.querySelector("#chat-messages");
 const chatInput = document.querySelector("#chat-input");
 const chatForm = document.querySelector("#chat-form");
+const assistantTriggers = document.querySelectorAll('[aria-controls="assistant-drawer"]');
+let assistantTrigger;
 
-function openAssistant() {
+function openAssistant(event) {
+  assistantTrigger = event.currentTarget;
   drawer.classList.add("open");
   overlay.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
+  assistantTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "true"));
   setTimeout(() => chatInput.focus(), 250);
 }
 
@@ -15,12 +19,19 @@ function closeAssistant() {
   drawer.classList.remove("open");
   overlay.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
+  assistantTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
+  if (assistantTrigger) assistantTrigger.focus();
 }
 
 document.querySelector("#open-assistant").addEventListener("click", openAssistant);
 document.querySelector("#floating-assistant").addEventListener("click", openAssistant);
 document.querySelector("#close-assistant").addEventListener("click", closeAssistant);
 overlay.addEventListener("click", closeAssistant);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && drawer.classList.contains("open")) {
+    closeAssistant();
+  }
+});
 
 document.querySelector("#contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -74,4 +85,23 @@ chatForm.addEventListener("submit", (event) => {
 
 document.querySelectorAll(".quick-prompts button").forEach((button) => {
   button.addEventListener("click", () => sendChat(button.dataset.prompt));
+});
+
+const surpriseLink = document.querySelector("#surprise-link");
+const surpriseDialog = document.querySelector("#surprise-dialog");
+const surpriseClose = document.querySelector("#surprise-close");
+
+surpriseLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  surpriseDialog.showModal();
+});
+
+surpriseClose.addEventListener("click", () => {
+  surpriseDialog.close();
+});
+
+surpriseDialog.addEventListener("click", (event) => {
+  if (event.target === surpriseDialog) {
+    surpriseDialog.close();
+  }
 });
