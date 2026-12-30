@@ -12,15 +12,17 @@ function openAssistant(event) {
   overlay.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   assistantTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "true"));
-  setTimeout(() => chatInput.focus(), 250);
+  setTimeout(() => {
+    if (drawer.classList.contains("open")) chatInput.focus();
+  }, 250);
 }
 
 function closeAssistant() {
   drawer.classList.remove("open");
   overlay.classList.remove("open");
-  drawer.setAttribute("aria-hidden", "true");
   assistantTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
   if (assistantTrigger) assistantTrigger.focus();
+  drawer.setAttribute("aria-hidden", "true");
 }
 
 document.querySelector("#open-assistant").addEventListener("click", openAssistant);
