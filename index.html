@@ -2,44 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Basic Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Sign in | Northstar</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Welcome to My Website</h1>
-    <p>A simple website made with HTML, CSS, and JavaScript.</p>
-    <button id="theme-button" type="button">Switch to Dark Theme</button>
-  </header>
+  <main class="login-layout">
+    <section class="welcome-panel" aria-labelledby="welcome-title">
+      <a class="brand" href="#" aria-label="Northstar home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>northstar</span>
+      </a>
 
-  <main>
-    <section class="card">
-      <h2>Greeting</h2>
-      <p id="greeting">Hello, friend!</p>
-      <label for="name-input">Your name</label>
-      <input id="name-input" type="text" placeholder="Enter your name">
-      <button id="greet-button" type="button">Greet Me</button>
+      <div class="welcome-copy">
+        <p class="eyebrow">A calmer way to work</p>
+        <h1 id="welcome-title">Make room for your next big idea.</h1>
+        <p>Bring your plans, notes, and projects together in one thoughtful workspace.</p>
+      </div>
+
+      <div class="panel-decoration" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="orbit orbit-three"></span>
+        <span class="orbit-dot"></span>
+      </div>
+
+      <p class="panel-caption">Your space to focus, create, and move forward.</p>
     </section>
 
-    <section class="card">
-      <h2>Average Calculator</h2>
-      <p>Enter numbers separated by commas.</p>
-      <label for="numbers-input">Numbers</label>
-      <input id="numbers-input" type="text" placeholder="10, 20, 30">
-      <button id="average-button" type="button">Calculate Average</button>
-      <p id="average-result" class="result" aria-live="polite"></p>
-    </section>
+    <section class="form-panel" aria-labelledby="login-title">
+      <div class="login-card">
+        <p class="eyebrow">Welcome back</p>
+        <h2 id="login-title">Sign in to your account</h2>
+        <p class="form-intro">Enter your details below to continue.</p>
 
-    <section class="card">
-      <h2>Click Counter</h2>
-      <p id="counter">0</p>
-      <button id="counter-button" type="button">Add One</button>
-      <button id="reset-button" type="button" class="secondary">Reset</button>
+        <form id="login-form">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="username"
+            required
+          >
+
+          <div class="password-heading">
+            <label for="password">Password</label>
+            <a class="text-link" href="#password" id="forgot-password">Forgot password?</a>
+          </div>
+          <div class="password-field">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button class="password-toggle" id="password-toggle" type="button" aria-pressed="false">
+              Show
+            </button>
+          </div>
+
+          <label class="remember-option" for="remember">
+            <input id="remember" name="remember" type="checkbox">
+            <span>Remember me</span>
+          </label>
+
+          <button class="submit-button" type="submit">Sign in <span aria-hidden="true">&rarr;</span></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="signup-prompt">New to Northstar? <a class="text-link" href="#signup" id="signup-link">Create an account</a></p>
+        <p class="demo-note">Demo page only. Connect an authentication service to sign in securely.</p>
+      </div>
     </section>
   </main>
-
-  <footer>My Basic Website © 2026</footer>
 </body>
 </html>
