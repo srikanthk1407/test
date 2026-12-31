@@ -55,6 +55,44 @@ body::after {
   animation: glitter-fall-slow 22s linear infinite;
 }
 
+.holiday-animals {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-animal {
+  position: absolute;
+  left: 0;
+  color: initial;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height: 1;
+  opacity: 0.9;
+  text-shadow: 0 2px 8px rgba(16, 24, 40, 0.28);
+  animation: holiday-trot 24s linear infinite;
+}
+
+.holiday-animal:nth-child(1) {
+  top: 16vh;
+  animation-delay: -18s;
+}
+
+.holiday-animal:nth-child(2) {
+  top: 39vh;
+  animation-delay: -12s;
+}
+
+.holiday-animal:nth-child(3) {
+  top: 63vh;
+  animation-delay: -6s;
+}
+
+.holiday-animal:nth-child(4) {
+  top: 84vh;
+}
+
 @keyframes glitter-fall {
   to {
     background-position: 0 193px, 47px 299px;
@@ -64,6 +102,44 @@ body::after {
 @keyframes glitter-fall-slow {
   to {
     background-position: 55px 227px, 119px 363px;
+  }
+}
+
+@keyframes holiday-trot {
+  0% {
+    transform: translate3d(-12vw, 0, 0) rotate(-8deg);
+  }
+
+  12.5% {
+    transform: translate3d(2vw, -9px, 0) rotate(8deg);
+  }
+
+  25% {
+    transform: translate3d(17vw, 0, 0) rotate(-8deg);
+  }
+
+  37.5% {
+    transform: translate3d(31vw, -9px, 0) rotate(8deg);
+  }
+
+  50% {
+    transform: translate3d(45vw, 0, 0) rotate(-8deg);
+  }
+
+  62.5% {
+    transform: translate3d(59vw, -9px, 0) rotate(8deg);
+  }
+
+  75% {
+    transform: translate3d(73vw, 0, 0) rotate(-8deg);
+  }
+
+  87.5% {
+    transform: translate3d(87vw, -9px, 0) rotate(8deg);
+  }
+
+  100% {
+    transform: translate3d(112vw, 0, 0) rotate(-8deg);
   }
 }
 
@@ -480,13 +556,16 @@ nav {
 }
 
 .new-year-banner {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(1.75rem, 4vw, 2.75rem);
+  border-block: 1px solid rgba(255, 220, 115, 0.45);
   color: var(--white);
   text-align: center;
   background:
-    radial-gradient(circle at 12% 20%, rgba(255, 204, 51, 0.2), transparent 12rem),
-    radial-gradient(circle at 88% 80%, rgba(255, 255, 255, 0.12), transparent 14rem),
-    linear-gradient(115deg, #142b59, #1746a2);
+    radial-gradient(circle at 12% 20%, rgba(255, 220, 115, 0.32), transparent 12rem),
+    radial-gradient(circle at 88% 80%, rgba(255, 255, 255, 0.2), transparent 14rem),
+    linear-gradient(115deg, #087f5b, #155eef 52%, #a61e4d);
 }
 
 .new-year-content {
@@ -505,6 +584,7 @@ nav {
 .new-year-banner h2 {
   margin-bottom: 0.5rem;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-shadow: 0 3px 18px rgba(16, 24, 40, 0.25);
 }
 
 .new-year-banner .new-year-content > p:last-child {
@@ -935,6 +1015,10 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .holiday-animal:nth-child(n + 3) {
+    display: none;
+  }
+
   .hero {
     padding-block: 3.75rem;
     background-position: center, 58% center;
@@ -968,6 +1052,10 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .holiday-animals {
+    display: none;
   }
 
   body::before,
