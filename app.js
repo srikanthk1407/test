@@ -97,7 +97,7 @@ const surpriseUnlockForm = document.querySelector("#surprise-unlock-form");
 const surprisePassword = document.querySelector("#surprise-password");
 const surpriseError = document.querySelector("#surprise-error");
 const surpriseReveal = document.querySelector("#surprise-reveal");
-const demoSurpriseCode = "cyberguys-demo";
+const demoSurpriseCode = "raghu";
 
 function resetSurpriseLock() {
   surpriseUnlockForm.reset();
